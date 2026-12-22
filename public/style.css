@@ -1,0 +1,150 @@
+:root { 
+    --bg: #f2f4f7;
+    --fg: #080c13;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --line: #e0e0e1;
+    --blue: #0e8fd6;
+
+}
+
+:root[data-theme="dark"] { 
+
+    --bg: #080c13;
+    --fg: #fefefe;
+    --muted: #8e939c;
+    --card: #0f1621;
+    --line: #2c323c;
+    --blue: #49c0f8;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px 16px;
+
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: Nunito, system-ui, sans-serif;
+    font-weight: 600;
+}
+
+/* header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;    
+}
+
+.brand {
+    display: flex;
+    min-width: 0;
+
+}
+
+.brand img {
+    height: 32px;
+    max-width: 100%;
+}
+
+:root[data-theme="dark"] .on-light {
+    display: none;
+}
+
+:root[data-theme="light"] .on-dark {
+    display: none;
+
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+}
+
+.round {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--card);
+    color: var(--fg);
+    border: 1.5px solid var(--line);
+    border-radius: 9999px;
+
+}
+
+.round:hover {
+    border-color: var(--blue);
+}
+
+#github i {
+    width: 19px;
+    height: 19px;
+    background-color: currentColor;
+    -webkit-mask: url(./github.svg) center / contain no-repeat;
+
+}
+
+/* the baord */
+main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+
+    border: 1.5px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+
+}
+
+/* the bg paattern */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url(./pattern.svg);
+    opacity: 0.5;
+    z-index: -1;
+
+}
+
+
+#drawing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}

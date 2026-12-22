@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bluoby . Whiteboard</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="index.html">
+                <img class="on-dark" src="./brand-dark.svg" alt="Bluoby.Whiteboard">
+                <img class="on-light" src="./brand-light.svg" alt="Bluoby . whiteboard">
+            </a>
+            <nav>
+                <a id="github" class="round" href="https://github.com/Khaled-Wael/Blouby-Whiteboard/" target="_blank" aria-label="GitHub Repo"><i></i></a>
+                <button class="round" type="button" aria-label="switch theme">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>
+                    </svg>
+                </button>
+            </nav>
+        </header>
+
+        <main id="whiteboard">
+            <canvas id="drawing"></canvas>
+        </main>
+        <script src="app.js"></script>
+    </body>
+</html>
