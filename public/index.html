@@ -15,7 +15,7 @@
             </a>
             <nav>
                 <a id="github" class="round" href="https://github.com/Khaled-Wael/Blouby-Whiteboard/" target="_blank" aria-label="GitHub Repo"><i></i></a>
-                <button class="round" type="button" aria-label="switch theme">
+                <button id="theme" class="round" type="button" aria-label="switch theme">
                     <svg viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="4" />
                         <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>
@@ -26,6 +26,22 @@
 
         <main id="whiteboard">
             <canvas id="drawing"></canvas>
+
+            <div id="dock">
+                <button id="tool-pen" class="tool-button active-tool" data-tool="pen" type="button" arial-label="Pen" title="Pen">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 20l1-4L16 5l3 3L8 19z"/>
+                        <path d="M14 713 3"/>
+                    </svg>
+                </button>
+                <button id="tool-eraser" class="tool-button" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2.5" y="9" width="13" height="8" rx="2" transform="rotate(-45 9 13)"/>
+                        <path d="M12 20h9"/>
+
+                    </svg>
+                </button>
+            </div>
         </main>
         <script src="app.js"></script>
     </body>
