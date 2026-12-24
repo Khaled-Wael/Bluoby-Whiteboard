@@ -29,6 +29,7 @@ let currTool = "pen";
 let toolButtons; //the dock
 let clearButton;
 let themeButton;
+let zoomText;
 
 
 window.onload = function() {
@@ -54,6 +55,12 @@ window.onload = function() {
     for (let button of toolButtons) {
         button.addEventListener("click", changeTool);
     }
+
+    zoomText = document.getElementById("zoom-reset");
+    zoomText.addEventListener("click", resetView);
+    document.getElementById("zoom-in").addEventListener("click", function() {zoomAt(board.clientWidth / 2, board.clientHeight / 2, 1.25); });
+    document.getElementById("zoom-out").addEventListener("click", function() {zoomAt(board.clientWidth / 2, board.clientHeight / 2, 0.8); });
+    canvas.addEventListener("wheel", handleWheel, {passive : false});
 
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
@@ -184,7 +191,7 @@ function drawStroke(stroke) {
     context.lineWidth = stroke.size;
     context.strokeStyle = stroke.color;
     context.lineCap = "round";
-    context.linejoin = "round";
+    context.lineJoin = "round";
     context.globalCompositeOperation = (stroke.tool == "eraser") ? "destination-out" : "source-over";
 
     if (stroke.tool == "square") {
@@ -212,10 +219,34 @@ function redraw() {
 
     //moving the dots with the board
     let dotSize = 22 * zoom;
-    board.style.backgroundSize = dotSize + "px" + dotSize + "px";
-    board.style.backgroundSize = dotSize + "px" + dotSize + "px";
+    board.style.backgroundSize = dotSize + "px " + dotSize + "px";
+    board.style.backgroundPosition = panX + "px " + panY + "px";
+    zoomText.innerText = Math.round(zoom * 100) + "%";
 }
 
 function screenToWorld(x, y) {
     return {x: (x - panX) / zoom, y : (y - panY) / zoom};
+}
+
+
+function zoomAt(x, y, factor) {
+    let newZoom = Math.min(Math.max(zoom * factor, 0.2), 5); //between 20% and 500%
+    factor = newZoom / zoom; // in case we hit the linits
+
+    panX = x - (x - panX) * factor;
+    panY = y - (y - panY) * factor;     
+    zoom = newZoom;
+    redraw();
+}
+
+function handleWheel(e) {
+    e.preventDefault();
+    zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); // smooth zoom
+}
+
+function resetView() {
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    redraw();
 }

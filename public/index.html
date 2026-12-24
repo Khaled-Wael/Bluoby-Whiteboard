@@ -29,23 +29,23 @@
 
             <div class="board-tools">
                 <button id="clear" type="button">
-                    <svg viewbox=" 0 0 24 24">
+                    <svg viewBox="0 0 24 24">
                         <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>
                     </svg>Clear
                 </button>
             </div>
 
-            <div i="zoom-controls">
-                <button id="zoom-out" type="button" arial-label="Zoom out">&minus;</button>
-                <button id="zoom-reset" type="button" arial-label="Zoom out">100%;</button>
-                <button id="zoom-in" type="button" arial-label="Zoom in">+;</button>
-                
+            <div id="zoom-controls">
+                <button id="zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+                <button id="zoom-reset" type="button" aria-label="Zoom reset">100%</button>
+                <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            </div>    
 
             <div id="dock">
-                <button id="tool-pen" class="tool-button active-tool" data-tool="pen" type="button" arial-label="Pen" title="Pen">
+                <button id="tool-pen" class="tool-button active-tool" data-tool="pen" type="button" aria-label="Pen" title="Pen">
                     <svg viewBox="0 0 24 24">
                         <path d="M4 20l1-4L16 5l3 3L8 19z"/>
-                        <path d="M14 713 3"/>
+                        <path d="M14 7l3 3"/>
                     </svg>
                 </button>
                 <button id="tool-eraser" class="tool-button" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser">
@@ -55,12 +55,12 @@
 
                     </svg>
                 </button>
-                <button id="tool=square" class="tool-button" data-tool="square" type="button" arial-label="Square" title="Square">
+                <button id="tool-square" class="tool-button" data-tool="square" type="button" aria-label="Square" title="Square">
                     <svg viewBox="0 0 24 24">
                         <rect x="4" y="4" width="16" height="16" rx="2"/>
                     </svg>
                 </button>
-                <button id="tool-hand" class="tool-button" data-tool="hand" type="button" arial-label="Move" title="Move">
+                <button id="tool-hand" class="tool-button" data-tool="hand" type="button" aria-label="Move" title="Move">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>
                     </svg>
