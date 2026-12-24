@@ -8,6 +8,14 @@ let isDrawing = false;
 let lastX = 0;
 let lastY = 0;
 
+//every thing on the board is saved here, so we can draw it again anytime (like when resizing the canvas)
+let strokes = [];
+let currStroke = null;
+
+let zoom = 1;
+let panX = 0;
+let panY = 0;
+
 let startX = 0; //for starting squar draw
 let startY = 0;
 let snapshot;
@@ -56,31 +64,54 @@ window.onload = function() {
 }
 
 function resizeCanvas () {
-    // doing copy for the drawing first bacause changing the size wipes the whole canvas
-    let oldDrawing = document.createElement("canvas");
-    oldDrawing.width = canvas.width;
-    oldDrawing.height = canvas.height;
-    oldDrawing.getContext("2d").drawImage(canvas, 0, 0);
-
     canvas.width = board.clientWidth;
     canvas.height = board.clientHeight;
-    context.drawImage(oldDrawing, 0, 0); //put it back
+    redraw(); //no more comying old ones, just dray every thing again
+
+    // // doing copy for the drawing first bacause changing the size wipes the whole canvas
+    // let oldDrawing = document.createElement("canvas");
+    // oldDrawing.width = canvas.width;
+    // oldDrawing.height = canvas.height;
+    // oldDrawing.getContext("2d").drawImage(canvas, 0, 0);
+
 }
 
 function startDrawing(e) {
 
     canvas.setPointerCapture(e.pointerId); //keep drawing even if fingers leaves the canvas
-
     isDrawing = true;
-    lastX = e.offsetX;
+    lastX = e.offsetX;//screen position for the hand tools 
     lastY = e.offsetY;
-
-    startX = e.offsetX;
-    startY = e.offsetY;
-    if (currTool == "square") {
-        snapshot = context.getImageData(0, 0, canvas.width, canvas.height); //take a snapshot of the board
+    
+    //hand tool moves the board
+    if (currTool == "hand") {
+        canvas.style.cursor = "grabbing";
+        return;
     }
-    draw(e); //for dot drawing
+
+    let start = screenToWorld(e.offsetX, e.offsetY);
+    if (currTool =="square") {
+        currStroke = {
+            tool : "square",
+            color : penColor,
+            size : penSize,
+            x : start.x,
+            y : start.y,
+            w : 0,
+            h : 0
+        }
+    }
+    else {
+        currStroke = {
+            tool : currTool,
+            color : penColor,
+            size : (currTool == "eraser") ? eraserSize : penSize,
+            points : [start]
+        }
+    }
+    strokes.push(currStroke);
+    redraw();
+
 }
 
 function changeTool() {
@@ -89,6 +120,7 @@ function changeTool() {
         button.classList.remove("active-tool");
     }
     this.classList.add("active-tool");
+    canvas.style.cursor = (currTool == "hand") ? "grab" : "crosshair";
 }
 
 function changeTheme () {
@@ -99,7 +131,8 @@ function changeTheme () {
 }
 
 function clearBoard() {
-    context.clearRect(0, 0, canvas.width, canvas.height);
+    strokes = [];
+    redraw();
 }
 
 function draw(e) {
@@ -107,48 +140,82 @@ function draw(e) {
         return;
     }
 
-    if (currTool == "square") {
-        drawSquare(e);
+    //moving the board
+    if (currTool == "hand") {
+        panX += e.offsetX - lastX;
+        panY += e.offsetY - lastY;
+        lastX = e.offsetX;
+        lastY = e.offsetY;
+        redraw();
         return;
     }
-
-    if (currTool == "eraser") {
-        context.globalCompositeOperation = "destination-out"; //erase whatever under the line
-        context.lineWidth = eraserSize;
+    
+    let point = screenToWorld(e.offsetX, e.offsetY);
+    if (currTool == "square") {
+        currStroke.w = point.x - currStroke.x;
+        currStroke.h = point.y - currStroke.y;
     }
     else {
-        context.globalCompositeOperation = "source-over";
-        context.strokeStyle = penColor;
-        context.lineWidth = penSize;
+        currStroke.points.push(point);
     }
-
-
-    context.lineCap = "round";
-    context.lineJoin = "round";
-
-    context.beginPath();
-    context.moveTo(lastX, lastY);
-    context.lineTo(e.offsetX, e.offsetY);
-    context.stroke();
-
-    lastX = e.offsetX;
-    lastY = e.offsetY;
-    
+    redraw();
 }
 
-function drawSquare(e) {
-    context.putImageData(snapshot, 0, 0); //restore the snapshot
+// function drawSquare(e) {
+//     context.putImageData(snapshot, 0, 0); //restore the snapshot
     
-    context.globalCompositeOperation = "source-over";
-    context.strokeStyle = penColor;
-    context.lineWidth = penSize;
-    context.lineJoin = "round";
-    context.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY); //it's a rectangle actually... don't tell anyone :)
-}
-
-
+//     context.globalCompositeOperation = "source-over";
+//     context.strokeStyle = penColor;
+//     context.lineWidth = penSize;
+//     context.lineJoin = "round";
+//     context.strokeRect(startX, startY, e.offsetX - startX, e.offsetY - startY); //it's a rectangle actually... don't tell anyone :)
+// }
 
 
 function stopDrawing() {
     isDrawing = false;
+    currStroke = null;
+    if (currTool == "hand") {
+        canvas.style.cursor = "grab";
+    }
+}
+
+function drawStroke(stroke) {
+    context.lineWidth = stroke.size;
+    context.strokeStyle = stroke.color;
+    context.lineCap = "round";
+    context.linejoin = "round";
+    context.globalCompositeOperation = (stroke.tool == "eraser") ? "destination-out" : "source-over";
+
+    if (stroke.tool == "square") {
+        context.strokeRect(stroke.x, stroke.y, stroke.w, stroke.h);
+        return;
+    }
+
+    //pen and eraser 
+    context.beginPath();
+    context.moveTo(stroke.points[0].x, stroke.points[0].y);
+    for (let point of stroke.points) {
+        context.lineTo(point.x, point.y);
+    }
+    context.stroke();
+}
+
+function redraw() {
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.setTransform(zoom, 0, 0, zoom, panX, panY);
+    
+    for (let stroke of strokes) {
+        drawStroke(stroke);
+    }
+
+    //moving the dots with the board
+    let dotSize = 22 * zoom;
+    board.style.backgroundSize = dotSize + "px" + dotSize + "px";
+    board.style.backgroundSize = dotSize + "px" + dotSize + "px";
+}
+
+function screenToWorld(x, y) {
+    return {x: (x - panX) / zoom, y : (y - panY) / zoom};
 }
