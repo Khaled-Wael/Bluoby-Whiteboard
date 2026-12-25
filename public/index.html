@@ -42,29 +42,37 @@
             </div>    
 
             <div id="dock">
-                <button id="tool-pen" class="tool-button active-tool" data-tool="pen" type="button" aria-label="Pen" title="Pen">
+                <button id="dock-current" type="button" aria-label="Selected tool" title="Tools">
                     <svg viewBox="0 0 24 24">
                         <path d="M4 20l1-4L16 5l3 3L8 19z"/>
                         <path d="M14 7l3 3"/>
                     </svg>
                 </button>
-                <button id="tool-eraser" class="tool-button" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="2.5" y="9" width="13" height="8" rx="2" transform="rotate(-45 9 13)"/>
-                        <path d="M12 20h9"/>
 
-                    </svg>
-                </button>
-                <button id="tool-square" class="tool-button" data-tool="square" type="button" aria-label="Square" title="Square">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="4" y="4" width="16" height="16" rx="2"/>
-                    </svg>
-                </button>
-                <button id="tool-hand" class="tool-button" data-tool="hand" type="button" aria-label="Move" title="Move">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>
-                    </svg>
-                </button>
+                <div id="dock-tools">
+                    <button id="tool-pen" class="tool-button active-tool" data-tool="pen" type="button" aria-label="Pen" title="Pen">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 20l1-4L16 5l3 3L8 19z"/>
+                            <path d="M14 7l3 3"/>
+                        </svg>
+                    </button>
+                    <button id="tool-eraser" class="tool-button" data-tool="eraser" type="button" aria-label="Eraser" title="Eraser">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2.5" y="9" width="13" height="8" rx="2" transform="rotate(-45 9 13)"/>
+                            <path d="M12 20h9"/>
+                        </svg>
+                    </button>
+                    <button id="tool-square" class="tool-button" data-tool="square" type="button" aria-label="Square" title="Square">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        </svg>
+                    </button>
+                    <button id="tool-hand" class="tool-button" data-tool="hand" type="button" aria-label="Move" title="Move">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </main>
         <script src="app.js"></script>

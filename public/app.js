@@ -30,6 +30,7 @@ let toolButtons; //the dock
 let clearButton;
 let themeButton;
 let zoomText;
+let dockCurrent;
 
 
 window.onload = function() {
@@ -47,6 +48,7 @@ window.onload = function() {
     context = canvas.getContext("2d"); // for drawing on canvas
 
     toolButtons = document.getElementsByClassName("tool-button");
+    dockCurrent = document.getElementById("dock-current");
     clearButton = document.getElementById("clear");
     clearButton.addEventListener("click", clearBoard);
     themeButton = document.getElementById("theme");
@@ -128,6 +130,7 @@ function changeTool() {
     }
     this.classList.add("active-tool");
     canvas.style.cursor = (currTool == "hand") ? "grab" : "crosshair";
+    dockCurrent.innerHTML = this.innerHTML;// this displays the selected tool in the circle
 }
 
 function changeTheme () {

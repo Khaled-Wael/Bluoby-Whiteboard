@@ -164,7 +164,7 @@ body::before {
     touch-action: none; /* no scrolling while drawing */
 }
 
-/* tools dock */
+/* tools dock (that's old now)
 #dock {
     position: absolute;
     left: 50%;
@@ -180,7 +180,63 @@ body::before {
     border-radius: 34px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 
+ } */
+
+/* tools dock (the new position) */
+#dock {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    padding: 8px;
+
+    background-color: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 34px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
  }
+
+ /* the selected tools always visible */
+ #dock-current {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1cb0f6;
+    color: #04263a;
+    border: 0;
+    border-radius: 50%;
+ }
+
+#dock-current svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* the whole tools are taking cove until hovering */
+#dock-tools {
+    display: flex;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-width 0.25s ease, opacity 0.2s ease;
+}
+
+#dock:hover #dock-tools {
+    max-width: 400px;
+    opacity: 1;
+}
+
+#dock-tools .tool-button {
+    margin-left: 8px;
+}
 
  .tool-button {
     width: 48px;
@@ -194,6 +250,7 @@ body::before {
     background-color: transparent;
     border: 0;
     border-radius: 50%;
+    flex-shrink: 0;
  }
  
  .tool-button:hover {
