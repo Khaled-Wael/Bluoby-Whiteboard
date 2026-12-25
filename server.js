@@ -70,7 +70,7 @@ function readBody(req) {
 
 
 async function askGroq(question) {
-    let response = await fetch(GQOK_URL, {
+    let response = await fetch(GROQ_URL, {
         method : "POST",
         headers : {
             "Content-Type" : "application/json",

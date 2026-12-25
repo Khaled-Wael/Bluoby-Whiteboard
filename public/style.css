@@ -197,6 +197,7 @@ body::before {
     border-radius: 34px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 
+    z-index: 2;
  }
 
  /* the selected tools always visible */
@@ -333,3 +334,97 @@ body::before {
  #zoom-controls button:hover {
     background-color: var(--line);
  }
+
+
+/* ask bar */
+#ask {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+
+    width: min(560px, calc(100% - 230px));
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 22px;
+    background-color: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 34px;
+    box-shadow: 0 10px 30px rgpa(0, 0, 0, 0.2);
+}
+
+#ask:focus-within {
+    border-color: var(--blue);
+}
+
+#question {
+    flex: 1;
+    min-width: 0;
+
+    background-color: transparent;
+    color: var(--fg);
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 20px;
+}
+
+#question::placeholder {
+    color: var(--muted);
+}
+
+#send { 
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    flex-shrink: 0;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    
+    background-color: #1cb0f6;
+    color: #04263a;
+    border: 0;
+    border-radius: 50%;
+}
+
+#send:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#send svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* the answer card, above the ask one */
+#answer {
+    position: absolute;
+    left: 50%;
+    bottom: 100px;
+    transform: translateX(-50%);
+    display: none;
+    width: min(560px, calc(100% - 36px));
+    max-height: 40%;
+    overflow-y: auto;
+    padding: 14px 18px;
+
+    background-color: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    box-shadow:  0 10px 30px rgpa(0, 0, 0, 0.2);
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-wrap; /* keep the line breaks of the answer */
+    cursor: pointer;
+}
+
+#answer.show {
+    display: block;
+}
+
+#answer.error {
+    border-color: #e5484d;
+}

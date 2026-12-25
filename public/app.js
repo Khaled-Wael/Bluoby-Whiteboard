@@ -32,6 +32,10 @@ let themeButton;
 let zoomText;
 let dockCurrent;
 
+let askForm;
+let questionInput;
+let sendButton;
+let answerBox;
 
 window.onload = function() {
     let savedTheme = localStorage.getItem("theme");
@@ -49,6 +53,15 @@ window.onload = function() {
 
     toolButtons = document.getElementsByClassName("tool-button");
     dockCurrent = document.getElementById("dock-current");
+
+    askForm = document.getElementById("ask");
+    questionInput = document.getElementById("question");
+    sendButton = document.getElementById("send");
+    answerBox = document.getElementById("answer");
+
+    askForm.addEventListener("submit", askQuestion);
+    answerBox.addEventListener("click", function() {answerBox.classList.remove("show"); }); //click the answer to close it
+
     clearButton = document.getElementById("clear");
     clearButton.addEventListener("click", clearBoard);
     themeButton = document.getElementById("theme");
@@ -252,4 +265,42 @@ function resetView() {
     panX = 0;
     panY = 0;
     redraw();
+}
+
+async function askQuestion(e) {
+    e.preventDefault(); //do not reload the page
+    let question = questionInput.value.trim();
+    if (question == "") {
+        return;
+    }
+
+    //thinking...
+    sendButton.disabled = true;
+    showAnswer("Thinking...", false);
+    try { 
+        let response = await fetch("/api/ask", {
+            method : "POST", 
+            headers : {"Content-Type" : "application/json"},
+            body : JSON.stringify({question : question})
+        });
+        let data = await response.json();
+
+        if (!response.ok) {
+            showAnswer(data.error || "Something went wrong", true);
+        }
+        else { 
+            showAnswer(data.answer, false);
+            questionInput.value = "";
+        }
+    }
+    catch {
+        showAnswer("Can't reach the server, is it running?!", true);
+    }
+    sendButton.disabled = false;
+}
+
+function showAnswer(text, isError) {
+    answerBox.innerText = text;
+    answerBox.classList.add("show");
+    answerBox.classList.toggle("error", isError);
 }
