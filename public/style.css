@@ -231,7 +231,7 @@ body::before {
 }
 
 #dock:hover #dock-tools {
-    max-width: 400px;
+    max-width: 540px;
     opacity: 1;
 }
 
@@ -351,7 +351,7 @@ body::before {
     background-color: var(--card);
     border: 1.5px solid var(--line);
     border-radius: 34px;
-    box-shadow: 0 10px 30px rgpa(0, 0, 0, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 #ask:focus-within {
@@ -414,7 +414,7 @@ body::before {
     background-color: var(--card);
     border: 1.5px solid var(--line);
     border-radius: 20px;
-    box-shadow:  0 10px 30px rgpa(0, 0, 0, 0.2);
+    box-shadow:  0 10px 30px rgba(0, 0, 0, 0.2);
     font-size: 16px;
     line-height: 1.5;
     white-space: pre-wrap; /* keep the line breaks of the answer */

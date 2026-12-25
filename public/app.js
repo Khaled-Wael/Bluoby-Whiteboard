@@ -37,6 +37,9 @@ let questionInput;
 let sendButton;
 let answerBox;
 
+let highlighterColor = "rgba(255, 200, 0, 0.4)"; // its yello, you can see through
+let highlighterSize = 22;
+
 window.onload = function() {
     let savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
@@ -112,9 +115,9 @@ function startDrawing(e) {
     }
 
     let start = screenToWorld(e.offsetX, e.offsetY);
-    if (currTool =="square") {
+    if (currTool =="square" || currTool == "triangle") {
         currStroke = {
-            tool : "square",
+            tool : currTool,
             color : penColor,
             size : penSize,
             x : start.x,
@@ -123,11 +126,43 @@ function startDrawing(e) {
             h : 0
         }
     }
+    else if (currTool == "circle") {
+        currStroke = {
+            tool : "circle",
+            color : penColor,
+            size : penSize,
+            x : start.x, //the center btw
+            y : start.y,
+            r : 0
+        }
+    }
+    else if (currTool == "line") {
+        currStroke = {
+            tool : "line",
+            color : penColor,
+            size : penSize,
+            x : start.x,
+            y : start.y,
+            x2 : start.x,
+            y2 : start.y
+        }
+    }
     else {
+        let color = penColor;
+        let size = penSize;
+        if (currTool == "eraser") {
+            size = eraserSize;
+        }
+        else if (currTool == "highlighter") {
+            color = highlighterColor;
+            size = highlighterSize;
+
+        }
+
         currStroke = {
             tool : currTool,
-            color : penColor,
-            size : (currTool == "eraser") ? eraserSize : penSize,
+            color : color,
+            size : size,
             points : [start]
         }
     }
@@ -174,9 +209,16 @@ function draw(e) {
     }
     
     let point = screenToWorld(e.offsetX, e.offsetY);
-    if (currTool == "square") {
+    if (currTool == "square" || currTool == "triangle") {
         currStroke.w = point.x - currStroke.x;
         currStroke.h = point.y - currStroke.y;
+    }
+    else if (currTool == "circle") {
+        currStroke.r = Math.hypot(point.x - currStroke.x, point.y - currStroke.y); //the distancec from the center
+    }
+    else if (currTool == "line") {
+        currStroke.x2 = point.x;
+        currStroke.y2 = point.y;
     }
     else {
         currStroke.points.push(point);
@@ -212,6 +254,29 @@ function drawStroke(stroke) {
 
     if (stroke.tool == "square") {
         context.strokeRect(stroke.x, stroke.y, stroke.w, stroke.h);
+        return;
+    }
+    if (stroke.tool == "triangle") {
+        context.beginPath();
+        context.moveTo(stroke.x + stroke.w / 2, stroke.y); //the top point
+        context.lineTo(stroke.x + stroke.w, stroke.y + stroke.h); //the bottom right point
+        context.lineTo(stroke.x, stroke.y + stroke.h); //the bottom left point
+        context.closePath();
+        context.stroke();
+        return;
+    }
+
+    if (stroke.tool == "circle") {
+        context.beginPath();
+        context.arc(stroke.x, stroke.y, stroke.r, 0, Math.PI *2);
+        context.stroke();
+        return;
+    }
+    if (stroke.tool == "line") {
+        context.beginPath();
+        context.moveTo(stroke.x, stroke.y);
+        context.lineTo(stroke.x2, stroke.y2);
+        context.stroke();
         return;
     }
 
